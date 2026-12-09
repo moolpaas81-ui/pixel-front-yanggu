@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>픽셀 프론트 · 양구 시가지</title>
+<script>/* 오류를 화면에 표시(휴대폰에서 원인 확인용) */
+(function(){function show(t){var e=document.getElementById('errBox');if(!e){e=document.createElement('div');e.id='errBox';e.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:rgba(150,20,20,.92);color:#fff;font:13px sans-serif;padding:8px 10px;border-radius:8px;white-space:pre-wrap;pointer-events:none';(document.body||document.documentElement).appendChild(e)}e.textContent=(e.textContent?e.textContent+String.fromCharCode(10):'')+t}
+addEventListener('error',function(ev){if(ev.target&&ev.target!==window&&!ev.message){show('파일을 불러오지 못함: '+(ev.target.src||ev.target.href||''));return}show('오류: '+(ev.message||ev.error)+(ev.filename?' ('+ev.filename.split('/').pop()+':'+ev.lineno+')':''))},true);
+addEventListener('unhandledrejection',function(ev){show('오류: '+((ev.reason&&ev.reason.message)||ev.reason))});
+document.addEventListener('webglcontextlost',function(ev){ev.preventDefault();show('그래픽 메모리가 부족해 화면이 멈췄습니다. 다른 앱·탭을 닫고 새로고침해 주세요.')},true)})();</script>
+
 <meta name="claude:search" content="A 3D map viewer of a university campus built for a mobile stealth game: terrain from contour lines, extruded buildings, painted roads and instanced trees. Drag to orbit, pinch to zoom, tap a building to see its name, floors and ground height. Works like a game level preview or a low-poly city model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
@@ -123,7 +129,7 @@ const isTouch=matchMedia('(pointer:coarse)').matches;
 /* ---------- 화질 ---------- */
 const QL=[{n:'저',pr:1,sm:1024,tile:1024,pool:6,base:2048},{n:'중',pr:Math.min(devicePixelRatio||1,1.5),sm:2048,tile:1024,pool:12,base:4096},{n:'고',pr:Math.min(devicePixelRatio||1,2),sm:2048,tile:2048,pool:9,base:4096}];
 const VIEWER=new URLSearchParams(location.search).has('viewer');   // ?viewer = 예전 맵 확인 화면(설정 버튼 보임)
-let q=2;if(VIEWER){q=isTouch?1:2;try{const s=localStorage.getItem('pfk_q');if(s!==null)q=+s}catch(_){}}   // 게임: 항상 고화질
+let q=isTouch?1:2;if(VIEWER){q=isTouch?1:2;try{const s=localStorage.getItem('pfk_q');if(s!==null)q=+s}catch(_){}}   // 게임: 항상 고화질
 
 /* ---------- 렌더러 ---------- */
 const renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});
