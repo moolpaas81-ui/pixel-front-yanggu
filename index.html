@@ -232,12 +232,12 @@ function updateTiles(){
 const NB=M.blds.length;
 const bMat=new THREE.MeshLambertMaterial({vertexColors:true});
 /* 건물별 흐림(가리는 건물 투명화): 0~1, 점무늬 방식 */
-const FADE_N=1024,fadeD=new Uint8Array(FADE_N*4),fadeT=new THREE.DataTexture(fadeD,FADE_N,1);fadeT.needsUpdate=true;const FADE={value:fadeT},fadeCur=new Float32Array(FADE_N),fadeTg=new Float32Array(FADE_N);
+const FADE_R=Math.max(1,Math.ceil(M.blds.length/1024)),FADE_N=1024*FADE_R,fadeD=new Uint8Array(FADE_N*4),fadeT=new THREE.DataTexture(fadeD,1024,FADE_R);   /* 건물 수가 1024를 넘으면 줄을 늘림 */fadeT.needsUpdate=true;const FADE={value:fadeT},fadeCur=new Float32Array(FADE_N),fadeTg=new Float32Array(FADE_N);
 bMat.onBeforeCompile=s=>{s.uniforms.uFade=FADE;
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float gb;attribute float bid;varying float vBid;varying float vGb;varying vec3 vW;varying vec3 vNw;')
     .replace('#include <begin_vertex>','#include <begin_vertex>\nvBid=bid;vGb=gb;vW=(modelMatrix*vec4(transformed,1.)).xyz;vNw=normalize(mat3(modelMatrix)*normal);');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uFade;varying float vBid;varying float vGb;varying vec3 vW;varying vec3 vNw;')
-    .replace('void main() {','void main() {\nfloat fa=texture2D(uFade,vec2((vBid+.5)/1024.,.5)).r;if(fa>.004){float ig=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(ig<fa)discard;}')
+    .replace('void main() {','void main() {\nfloat fa=texture2D(uFade,vec2((mod(vBid,1024.)+.5)/1024.,(floor(vBid/1024.)+.5)/'+FADE_R.toFixed(1)+')).r;if(fa>.004){float ig=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(ig<fa)discard;}')
     .replace('#include <color_fragment>',`#include <color_fragment>
     float ry=vW.y-vGb;
     if(abs(vNw.y)<.5){float h=vW.x*vNw.z-vW.z*vNw.x;float fy=fract(ry/3.3);float fx=fract(h/2.8);
