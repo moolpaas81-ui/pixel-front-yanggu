@@ -83,6 +83,29 @@ export function Game(C) {
   const DMG = { rifle: 5, cmd: 5, gren: 5, mg: 5, sniper: 40, jeep: 5, apc: 7 };
   function dmgOf(sh) { if (!sh || sh.team === 'P') return 0; const zz = sh.Z || (sh.v && zf(sh.v.stage)); return (DMG[sh.kind] || 10) * (zz && zz.diff === 'hard' ? 1.15 : 1) }
   const zf = n => Z[n - 1];
+  /* ---------- 저장·이어하기: 구역을 확보할 때와 앱을 닫을 때 이 기기(localStorage)에 저장. 혼자 할 때·방장만 ---------- */
+  const SK = C.saveK, SSIG = C.saveSig, anyCap = () => Z.some(z => z.st === 'captured');
+  G.save = () => { if (GUEST || !SK) return; const caps = Z.filter(z => z.st === 'captured').map(z => z.n); if (!caps.length) return;
+    try { if (caps.length >= Z.length) { localStorage.removeItem(SK); return }
+      localStorage.setItem(SK, JSON.stringify({ v: 1, sig: SSIG, caps, kills: G.kills, deaths: G.deaths, el: Math.round((performance.now() - G.t0) / 1000), cp: [r1(CP.x), r1(CP.z)], at: Date.now() })) } catch (_) { } };
+  if (C.cont && !GUEST && SK) { let s = null; try { s = JSON.parse(localStorage.getItem(SK) || 'null') } catch (_) { }
+    if (s && s.sig === SSIG && s.caps && s.caps.length) {
+      for (const n of s.caps) { const zz = zf(n); if (!zz) continue; zz.st = 'captured'; for (const e of [...zz.S.normal, ...zz.S.hard]) e.dead = true }
+      G.kills = s.kills || 0; G.deaths = s.deaths || 0; G.t0 = performance.now() - (s.el || 0) * 1000; if (s.cp) CP = { x: s.cp[0], z: s.cp[1] }; P.x = CP.x; P.z = CP.z; G.resumed = s.caps.length } }
+  { const onHide = () => { if (G.on) G.save() }; addEventListener('pagehide', onHide); document.addEventListener('visibilitychange', () => { if (document.hidden) onHide() }) }
+  /* 재투입 지점: 확보한 구역이 있으면 마지막 확보 지점, 없으면 죽은 곳에서 가장 가까운 안전 지점
+     안전 지점 = 차도 위, 건물·미확보 구역 밖, 살아 있는 적·아직 안 나온 배치·움직이는 적 차량에서 모두 60 m 넘게. 없으면 출발점 */
+  let RPTS = null; const SX = sx, SZ = sz;
+  function safePt(x, z) { const X = x + OX, Zz = z + OZ;
+    if (!RPTS) { RPTS = []; for (const r of M.roads) { if (/footway|path|steps|cycleway|track/.test(r.t)) continue; for (const q of r.p) if (!inBld(q[0], q[1])) RPTS.push(q) } }
+    const foes = []; for (const s of SOL.list) if (s.team === 'E' && !s.dead && !s.off) foes.push([s.x + OX, s.z + OZ]);
+    for (const zz of Z) if (zz.st !== 'captured') for (const e of [...zz.S.normal, ...zz.S.hard]) if (!e.dead && !e.unit) foes.push([e.x, e.z]);
+    for (const v of VEH.list) { const vz = zf(v.stage); if (!v.dead && !v.off && !(vz && vz.st === 'captured')) foes.push([v.x, v.z]) }
+    let best = null, bd = 1e9;
+    for (const q of RPTS) { const d = (q[0] - X) ** 2 + (q[1] - Zz) ** 2; if (d >= bd) continue; const zn = zoneAt(q[0], q[1]); if (zn && zf(zn) && zf(zn).st !== 'captured') continue;
+      let ok = true; for (const f of foes) if ((f[0] - q[0]) ** 2 + (f[1] - q[1]) ** 2 < 3600) { ok = false; break } if (ok) { bd = d; best = q } }
+    return best ? { x: best[0] - OX, z: best[1] - OZ } : { x: SX - OX, z: SZ - OZ } }
+  const respawnPt = (x, z) => anyCap() ? CP : safePt(x, z);
   /* 예비대 집결지: 구역 뒤편(공격 방향 반대) 건물의 앞쪽 출입구 2 m 밖. 건물이 없으면 예비대 배치 중심 */
   for (const zz of Z) { const af = zz.S.attackFrom || [0, 1], [lx, lz] = zz.lab; let best = null, bv = -1e9;
     for (const i of zz.bl) { const b = M.blds[i], v = -((b.cx - lx) * af[0] + (b.cz - lz) * af[1]); if (v > bv) { bv = v; best = b } }
@@ -91,15 +114,15 @@ export function Game(C) {
     else { const rs = zz.S.normal.filter(e => e.grp === 'reserve'); zz.stg = rs.length ? [rs.reduce((a, e) => a + e.x, 0) / rs.length, rs.reduce((a, e) => a + e.z, 0) / rs.length] : [lx, lz] } }
   function polyD(p, x, z) { let b = 1e9; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [ax, az] = p[j], [bx, bz] = p[i], ex = bx - ax, ez = bz - az, L2 = ex * ex + ez * ez || 1, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / L2)); b = Math.min(b, Math.hypot(ax + ex * t - x, az + ez * t - z)) } return b }
   function hurt(d, dir) { if (P.dead || d <= 0 || G.god) return; P.hp -= d * .85; G.lastDmg = performance.now(); SOL.hit(P); flash(Math.min(1, d / 40));
-    if (P.hp <= 0) { P.hp = 0; SOL.die(P, dir || { x: 0, z: 1 }, 0); G.deaths++; ev(['pd', P.slot, dir ? r2(dir.x) : 0, dir ? r2(dir.z) : 1]); msg('전사 — 4초 뒤 마지막 확보 지점에서 재투입', 3800, '#ff6a5a'); setTimeout(respawn, 4000) } }
-  function respawn() { G.grace = performance.now() + 6000; SOL.revive(P); P.dead = false; P.air = null; P.x = CP.x; P.z = CP.z; P.hp = 100; G.ammo = G.mag; G.res = Math.max(G.res, 120); G.nades = Math.max(G.nades, 2);
+    if (P.hp <= 0) { P.hp = 0; SOL.die(P, dir || { x: 0, z: 1 }, 0); G.deaths++; ev(['pd', P.slot, dir ? r2(dir.x) : 0, dir ? r2(dir.z) : 1]); msg(`전사 — 4초 뒤 ${anyCap() ? '마지막 확보 지점' : '가까운 안전 지점'}에서 재투입`, 3800, '#ff6a5a'); setTimeout(respawn, 4000) } }
+  function respawn() { G.grace = performance.now() + 6000; SOL.revive(P); P.dead = false; P.air = null; { const rp = respawnPt(P.x, P.z); P.x = rp.x; P.z = rp.z } P.hp = 100; G.ammo = G.mag; G.res = Math.max(G.res, 120); G.nades = Math.max(G.nades, 2);
     ev(['rs', P.slot, r1(P.x), r1(P.z), 0]); if (PL.some(q => q !== P && !q.dead)) return;   // 다른 대원이 살아 있으면 적 경계는 그대로
     for (const zz of Z) if (zz.st === 'active') { zz.alert = false; for (const u of zz.units) if (!u.dead && u.ai.st !== 'roof') { u.ai.st = 'alert'; u.ai.aw = .3; u.ai.lk = null } } }
   /* 다른 플레이어(방장 쪽): 참가자가 보낸 위치로 움직이고, 적 총알·폭발 피해는 방장이 계산 */
   function hurtR(s, d, dir, sh) { if (s.dead || d <= 0) return; s.hp -= d * .85; s.lastDmg = performance.now(); SOL.hit(s);
     if (NET) NET.send(s.slot, { t: 'hd', x: sh && sh.x != null ? r1(sh.x) : null, z: sh && sh.z != null ? r1(sh.z) : null, d: Math.round(d) });
     if (s.hp <= 0) { s.hp = 0; SOL.die(s, dir || { x: 0, z: 1 }, 0); G.deaths++; ev(['pd', s.slot, dir ? r2(dir.x) : 0, dir ? r2(dir.z) : 1]); msg(`<span style="color:${SL[s.slot].col}">${s.pname}</span> 전사`, 2000, '#ffb27a'); setTimeout(() => respawnR(s), 4000) } }
-  function respawnR(s) { if (!PL.includes(s)) return; SOL.revive(s); s.dead = false; s.air = null; s.x = s.nx = CP.x + 1.5; s.z = s.nz = CP.z; s.hp = 100; s.grace = performance.now() + 6000; s.life = (s.life || 0) + 1; ev(['rs', s.slot, r1(s.x), r1(s.z), s.life]) }
+  function respawnR(s) { if (!PL.includes(s)) return; SOL.revive(s); s.dead = false; s.air = null; { const rp = respawnPt(s.x, s.z); s.x = s.nx = rp.x + 1.5; s.z = s.nz = rp.z } s.hp = 100; s.grace = performance.now() + 6000; s.life = (s.life || 0) + 1; ev(['rs', s.slot, r1(s.x), r1(s.z), s.life]) }
   function addPlayer(slot, name) { if (slot === ME) return null; let s = PL.find(q => q.slot === slot); if (s) return s;
     s = SOL.make(SL[slot].kind, CP.x + (slot % 2) * 1.6, CP.z + (slot >> 1) * 1.6); s.team = 'P'; s.slot = slot; s.pname = name || SL[slot].name; s.cosm = true; s.hp = 100; s.quick = true; s.rof = .107; s.onShot = C.onShot;
     s.nx = s.x; s.nz = s.z; s.nf = 0; s.life = 0; s.grace = performance.now() + 6000; s.cam = new THREE.PerspectiveCamera(50, 1.6, 1, 3000); s.cam.position.set(s.x, 40, s.z + 30); s.cam.lookAt(s.x, 0, s.z); s.cam.updateMatrixWorld();
@@ -330,7 +353,7 @@ export function Game(C) {
   const aLine = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3)), new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: .5, gapSize: .5, transparent: true, opacity: .2, depthTest: false }));
   aLine.renderOrder = 10; aLine.frustumCulled = false; aLine.visible = false; scene.add(aLine);
   const hud = mk('div', 'gHud'), top = mk('div', 'gTop'), msgE = mk('div', 'gMsg'), vig = mk('div', 'gVig'); const map = mk('canvas', 'gMap'); const MS = mob ? Math.round(Math.max(125, Math.min(170, Math.min(innerWidth, innerHeight) * .22))) : 200; /* 큰 휴대폰 화면(폴드 펼침)은 미니맵도 조금 크게 */ map.width = map.height = MS * devicePixelRatio; map.style.width = map.style.height = MS + 'px';
-  const ex = mk('button', 'gExit', 'g', '게임 나가기'); ex.onclick = () => location.reload();
+  const ex = mk('button', 'gExit', 'g', '게임 나가기'); ex.onclick = () => { G.save(); location.reload() };
   if (!mob) mk('div', 'gHelp', 'g', 'WASD 이동 · 마우스 조준 · 왼쪽 버튼 사격<br>R 재장전 · G 누르고 조준→떼면 수류탄 · C 앉기 · Space 구르기 · Shift 달리기<br>Q/E 시점 회전 · 휠 확대·축소 · M 전체 지도');
   const arr = mk('div', 'gArr'); arr.style.cssText = 'left:50%;top:50%;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:34px solid rgba(255,40,30,.85);opacity:0;transition:opacity .3s';
   function hitDir(x, z) { const f = V3(0, 0, 0); camera.getWorldDirection(f); const a = Math.atan2(x - P.x, z - P.z) - Math.atan2(f.x, f.z); const r = Math.min(innerWidth, innerHeight) * .36;
@@ -516,9 +539,10 @@ export function Game(C) {
     for (const v of VEH.list) if (v.stage === zz.n) { v.alert = false; v.hold = false; v.aimYaw = null }
     CP = { x: zz.lab[0] - OX, z: zz.lab[1] - OZ }; for (let k = 0; k < 30 && inBld(CP.x + OX, CP.z + OZ); k++) CP.x += 2;
     if (LIM) { G.res = Math.min(360, G.res + 90); G.nades = Math.min(6, G.nades + 2) } for (const q of PL) if (!q.dead) q.hp = 100; const nx = recN();
-    msg(`${zz.n}구역 확보!${nx ? `<br><span style="font-size:17px">${LIM ? '보급: 탄약 +90 · 수류탄 +2' : '체력 회복'} </span>` : ''}`, 3500, '#7dffa0') }
+    msg(`${zz.n}구역 확보!${nx ? `<br><span style="font-size:17px">${LIM ? '보급: 탄약 +90 · 수류탄 +2' : '체력 회복'} </span>` : ''}`, 3500, '#7dffa0'); G.save() }
   msg(NET ? `작전 개시 — ${PL.length > 1 || GUEST ? '함께 ' : ''}택지길에서 출발<br><span style="font-size:17px">내 색: <b style="color:${SL[ME].col}">${SL[ME].name}</b> · 23개 구역을 함께 확보하세요</span>` : '작전 개시 — 택지길에서 출발<br><span style="font-size:17px">23개 구역을 원하는 순서로 확보하세요</span>', 4500, '#ffe08a');
   if (NET) { for (const p of NET.players) if (p.slot !== ME) addPlayer(p.slot, p.name) }
+  if (G.resumed) msg(`이어하기 — 확보 ${G.resumed}/${Z.length}<br><span style="font-size:17px">마지막 확보 지점에서 출발합니다</span>`, 4500, '#7dffa0');
 
   /* ---------- 여럿이 하기: 이름표 ---------- */
   const tagE = {}, tgP = V3(0, 0, 0);
@@ -600,7 +624,7 @@ export function Game(C) {
     else if (t === 'g') { if (e[7] === ME) return; const g = GR.spawn(v3a(e, 1), v3a(e, 4), null); if (g) warnFor(g, e[7] !== 'E'); if (AU) AU.play('throw', v3a(e, 1)); const q = PL.find(q => q.slot === e[7]); if (q && q !== P) SOL.throw(q) }
     else if (t === 'vb') { const v = VEH.list[e[1]]; if (v) C.shoot(v3a(e, 2), v3a(e, 5), { team: 'E', kind: v.kind === 'jeep' ? 'jeep' : 'apc', v, x: e[2], z: e[4], cosm: true }) }
     else if (t === 'ac') { const o = v3a(e, 1), p = v3a(e, 4); if (AU) AU.play('sniper', o, { gain: 1.3, rate: .7 }); setTimeout(() => boom(p, .7), Math.min(400, o.distanceTo(p) / 600 * 1000)) }
-    else if (t === 'pd') { if (e[1] === ME) { if (!P.dead) { P.hp = 0; SOL.die(P, { x: e[2], z: e[3] }, 0); msg('전사 — 4초 뒤 마지막 확보 지점에서 재투입', 3800, '#ff6a5a') } } else { const q = PL.find(q => q.slot === e[1]); if (q && !q.dead) { SOL.die(q, { x: e[2], z: e[3] }, 0); msg(`<span style="color:${SL[q.slot].col}">${q.pname}</span> 전사`, 2000, '#ffb27a') } } }
+    else if (t === 'pd') { if (e[1] === ME) { if (!P.dead) { P.hp = 0; SOL.die(P, { x: e[2], z: e[3] }, 0); msg(`전사 — 4초 뒤 ${anyCap() ? '마지막 확보 지점' : '가까운 안전 지점'}에서 재투입`, 3800, '#ff6a5a') } } else { const q = PL.find(q => q.slot === e[1]); if (q && !q.dead) { SOL.die(q, { x: e[2], z: e[3] }, 0); msg(`<span style="color:${SL[q.slot].col}">${q.pname}</span> 전사`, 2000, '#ffb27a') } } }
     else if (t === 'rs') { if (e[1] === ME) { SOL.revive(P); P.dead = false; P.air = null; P.x = e[2]; P.z = e[3]; P.hp = 100; G.life = e[4]; G.ammo = G.mag; G.reloadT = 0 } else { const q = PL.find(q => q.slot === e[1]); if (q) { if (q.dead) SOL.revive(q); q.dead = false; q.x = q.nx = e[2]; q.z = q.nz = e[3] } } }
     else if (t === 'cap') { captureLocal(Z[e[1] - 1]); if (!P.dead) P.hp = 100 }
     else if (t === 'm') msg(e[1], e[2], e[3]) }

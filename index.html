@@ -56,6 +56,7 @@ body.intro #top,body.intro #bar,body.intro #help,body.intro #card,body.intro #so
 #iStart{font:28px "Do Hyeon",sans-serif;padding:16px 54px;border-radius:14px;border:2px solid #ffd2b8;background:linear-gradient(#ff7a4d,#e0451c);color:#fff;cursor:pointer;box-shadow:0 6px 0 #8a2d12,0 12px 30px rgba(0,0,0,.55);animation:iPulse 1.6s ease-in-out infinite;touch-action:manipulation}
 #iStart:active{transform:translateY(4px);box-shadow:0 2px 0 #8a2d12}
 #iStart:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#iCont{display:none;margin:0 auto 14px;font:26px "Do Hyeon",sans-serif;padding:13px 46px;border-radius:14px;border:2px solid #c2ffd6;background:linear-gradient(#45d27a,#1d9147);color:#fff;cursor:pointer;box-shadow:0 6px 0 #135a2b,0 12px 30px rgba(0,0,0,.55);touch-action:manipulation}#iCont:active{transform:translateY(4px);box-shadow:0 2px 0 #135a2b}#iCont small{display:block;font-size:15px;opacity:.9}
 @keyframes iPulse{50%{filter:brightness(1.15);transform:scale(1.04)}}
 #iMP{display:flex;gap:10px;justify-content:center;margin-top:18px}
 #iMP button,#mpBox button{font:17px "Do Hyeon",sans-serif;padding:9px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(20,26,22,.72);color:#fff;cursor:pointer;touch-action:manipulation}
@@ -556,10 +557,14 @@ function cutStep(dt){if(!GAME)return;const P=GAME.P;
   fadeTg.fill(0);for(const i of GAME.fadeSet||[])fadeTg[i]=.72;let fch=false;for(let i=0;i<FADE_N;i++){let c=fadeCur[i];const t=fadeTg[i];if(c===t)continue;c+=(t-c)*Math.min(1,dt*7);if(Math.abs(t-c)<.01)c=t;fadeCur[i]=c;fadeD[i*4]=c*255|0;fch=true}if(fch)fadeT.needsUpdate=true;
   camera.updateMatrixWorld();cutV.set(P.x,hAt(P.x+OX,P.z+OZ)+1,P.z).applyMatrix4(camera.matrixWorldInverse);CUT.uCutD.value=-cutV.z-1.2;
   cutV.set(P.x,hAt(P.x+OX,P.z+OZ)+1,P.z).project(camera);renderer.getDrawingBufferSize(cutS);CUT.uCutP.value.set((cutV.x+1)/2*cutS.x,(cutV.y+1)/2*cutS.y);CUT.uCutR.value=cutS.y*.13}
-function startGame(){if(GAME)return;if(!SOL)solInit();solOn=true;sb.hidden=true;for(const s of [...squad,...crowd]){s.off=true;s.root.visible=false}
+/* 저장·이어하기(이 기기 localStorage). 맵·적 배치가 바뀌면 sig가 달라져 옛 저장은 무시 */
+const SAVE_K='pxf_save_'+M.blds.length+'_'+Math.round(M.W),SAVE_SIG=(typeof PLAN!=='undefined'&&PLAN&&PLAN.stages)?PLAN.stages.map(S=>S.sector).join('.'):'';
+function readSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_K)||'null');return s&&s.sig===SAVE_SIG&&s.caps&&s.caps.length&&s.caps.length<(PLAN.stages.length)?s:null}catch(_){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE_K)}catch(_){}}
+function startGame(cont){if(GAME)return;if(!SOL)solInit();solOn=true;sb.hidden=true;for(const s of [...squad,...crowd]){s.off=true;s.root.visible=false}
   if(enemyG)enemyG.visible=false;zoneG.visible=false;showNames=true;$('bName').classList.add('on');ctl.enabled=false;fly=null;if(AU){AU.setOn(true);AU.unlock();$('bSnd').classList.add('on')}$('card').style.display='none';
   /* 건물은 원형 잘라내기 대신 건물별 흐림 사용 */scene.traverse(o=>{if(o.isInstancedMesh&&!(enemyG&&o.parent===enemyG))cutMat(o.material);if(o.userData.props)cutMat(o.material)});
-  GAME=Game({THREE,scene,camera,ctl,renderer,M,hAt,OX,OZ,PLAN,ZN,zoneAt,inBld,SOL,CB,GR,VEH,AU,shoot,onShot,boom:(p,k)=>onBoom(p,k),warnFor,NET:NETo,SLOTS,onLost:t=>netLost(t),chunks:()=>chunks.map(c=>c.m),hqIdx:M.blds.indexOf(HQ)});P=GAME.P}
+  GAME=Game({THREE,scene,camera,ctl,renderer,M,hAt,OX,OZ,PLAN,ZN,zoneAt,inBld,SOL,CB,GR,VEH,AU,shoot,onShot,boom:(p,k)=>onBoom(p,k),warnFor,NET:NETo,SLOTS,onLost:t=>netLost(t),chunks:()=>chunks.map(c=>c.m),hqIdx:M.blds.indexOf(HQ),cont:!!cont,saveK:SAVE_K,saveSig:SAVE_SIG});P=GAME.P}
 let NETo=null;function netLost(t){if(document.getElementById('netLost'))return;const d=document.createElement('div');d.id='netLost';d.innerHTML=`<div>${t}<br><button onclick="location.reload()">처음으로</button></div>`;document.body.appendChild(d);if(GAME)GAME.on=false}
 let enemyOn=false,GR=null,gAim=false,gTgt=null,shake=0,lastAutoG=0,CB=null,SOL=null,solOn=false,squad=[],crowd=[],P=null,follow=true,autoP=true,crowdOn=false;
 const SVp=(M.props||[]).find(o=>o.k==='statue')||{x:HQ.cx,z:HQ.cz};const SCX=SVp.x-OX,SCZ=SVp.z-OZ;
@@ -673,19 +678,22 @@ if(new URLSearchParams(location.search).has('debug'))window.__pf={get GAME(){ret
 $('load').remove();requestAnimationFrame(loop);if(new URLSearchParams(location.search).has('play'))setTimeout(startGame,400);
 else if(!VIEWER){ /* 인트로: 캠퍼스 위를 천천히 도는 실시간 장면 + 가운데 게임 시작 */
   document.body.classList.add('intro');const gt=(M.props||[]).find(o=>o.k==='label'&&(o.start||o.n==='정문'))||{x:HQ.cx,z:HQ.cz};
-  const it=document.createElement('div');it.id='intro';it.innerHTML=`<div class="in"><div class="tg">TOWN OPERATION</div><h1>PIXEL <b>FRONT</b></h1><div class="sub">양구 시가지 탈환 작전</div><div class="ft">23개 구역 · 택지길에서 출발 · 구역별 난이도</div><button id="iStart">혼자 하기</button><div id="iMP"><button id="iHost">방 만들기</button><button id="iJoin">참가하기</button></div><div id="mpBox"><div class="row">내 이름 <input id="mpName" maxlength="8"></div><div class="row" id="mpJoinRow">방 번호 <input id="mpRid" inputmode="numeric" maxlength="4" placeholder="4자리"><button id="mpGo">접속</button></div><div id="mpSt"></div><div class="pl" id="mpPl"></div><div class="row" id="mpHostRow"><button class="go" id="mpStart">작전 시작</button><span style="font-size:12px;color:#b9c4b9">최대 4명 · 시작 뒤에도 들어올 수 있음</span></div></div><div class="hint">${isTouch?'왼쪽 화면: 이동 · 오른쪽 막대: 조준·사격':'WASD 이동 · 마우스 조준 · 왼쪽 버튼 사격'}</div></div>`;document.body.appendChild(it);
+  const it=document.createElement('div');it.id='intro';it.innerHTML=`<div class="in"><div class="tg">TOWN OPERATION</div><h1>PIXEL <b>FRONT</b></h1><div class="sub">양구 시가지 탈환 작전</div><div class="ft">23개 구역 · 택지길에서 출발 · 구역별 난이도</div><button id="iCont">이어하기</button><button id="iStart">혼자 하기</button><div id="iMP"><button id="iHost">방 만들기</button><button id="iJoin">참가하기</button></div><div id="mpBox"><div class="row">내 이름 <input id="mpName" maxlength="8"></div><div class="row" id="mpJoinRow">방 번호 <input id="mpRid" inputmode="numeric" maxlength="4" placeholder="4자리"><button id="mpGo">접속</button></div><div id="mpSt"></div><div class="pl" id="mpPl"></div><div class="row" id="mpHostRow"><button class="go" id="mpStart">작전 시작</button><span style="font-size:12px;color:#b9c4b9">최대 4명 · 시작 뒤에도 들어올 수 있음</span></div></div><div class="hint">${isTouch?'왼쪽 화면: 이동 · 오른쪽 막대: 조준·사격':'WASD 이동 · 마우스 조준 · 왼쪽 버튼 사격'}</div></div>`;document.body.appendChild(it);
   ctl.enabled=false;setTimeout(()=>{goTo(HQ.cx,HQ.cz,fit(230),.9,-.6,1);ctl.autoRotate=true;ctl.autoRotateSpeed=.35},260);
-  $('iStart').onclick=()=>{ctl.autoRotate=false;it.style.opacity=0;it.style.pointerEvents='none';setTimeout(()=>it.remove(),650);document.body.classList.remove('intro');
-    if(AU){AU.setOn(true);AU.unlock()}startGame()};
+  const SV=readSave();let svAsk=false;
+  if(SV){const c=$('iCont');c.style.display='block';c.innerHTML=`이어하기<small>확보 ${SV.caps.length}/${PLAN.stages.length}</small>`;$('iStart').textContent='새로 시작'}
+  const solo=cont=>{ctl.autoRotate=false;it.style.opacity=0;it.style.pointerEvents='none';setTimeout(()=>it.remove(),650);document.body.classList.remove('intro');if(AU){AU.setOn(true);AU.unlock()}startGame(cont)};
+  $('iCont').onclick=()=>solo(true);
+  $('iStart').onclick=()=>{if(SV&&!svAsk){svAsk=true;$('iStart').innerHTML='한 번 더 누르면<br><small style="font-size:16px">저장을 지우고 새로 시작</small>';return}if(SV)clearSave();solo(false)};
   /* 여럿이 하기 로비 */
   const box=$('mpBox'),nm=$('mpName');nm.value=(localStorage.getItem('pxf_name')||'대원'+(100+Math.random()*900|0)).slice(0,8);
   const plDraw=()=>{if(!$('mpPl'))return;$('mpPl').innerHTML=(NETo?NETo.players:[]).map(p=>`<span style="border-color:${SLOTS[p.slot].col};color:${SLOTS[p.slot].col}">${SLOTS[p.slot].name} · ${p.name.replace(/[<>&]/g,'')}${p.slot===NETo.me?' (나)':''}</span>`).join('')};
-  const mpOpen=host=>{if(NETo)return;box.style.display='block';$('iMP').style.display='none';$('iStart').style.display='none';$('mpJoinRow').style.display=host?'none':'flex';$('mpHostRow').style.display='none';
+  const mpOpen=host=>{if(NETo)return;box.style.display='block';$('iMP').style.display='none';$('iStart').style.display='none';$('iCont').style.display='none';$('mpJoinRow').style.display=host?'none':'flex';$('mpHostRow').style.display='none';
     NETo=makeNet();NETo.onStatus=t=>{const e=$('mpSt');if(e)e.innerHTML=t;else if(GAME&&GAME.msg)GAME.msg(t,3000,'#ffe08a')};NETo.onRoster=plDraw;NETo.onLost=t=>netLost(t);
     NETo.onMsg=(sl,m)=>{if(GAME&&GAME.netMsg)GAME.netMsg(sl,m);else if(m.t==='end')netLost('방장이 방을 닫았습니다')};NETo.onJoin=(sl,n)=>{if(GAME)GAME.addPlayer(sl,n)};NETo.onLeave=sl=>{if(GAME)GAME.dropPlayer(sl)};
     NETo.onStart=()=>go();
-    if(host){const n=nm.value.trim()||'방장';localStorage.setItem('pxf_name',n);NETo.hostStart(n).then(ok=>{if(ok){$('mpHostRow').style.display='flex';plDraw()}})}};
-  const go=()=>{if(GAME)return;ctl.autoRotate=false;it.style.opacity=0;it.style.pointerEvents='none';setTimeout(()=>it.remove(),650);document.body.classList.remove('intro');if(AU){AU.setOn(true);AU.unlock()}startGame()};
+    if(host){const n=nm.value.trim()||'방장';localStorage.setItem('pxf_name',n);NETo.hostStart(n).then(ok=>{if(ok){$('mpHostRow').style.display='flex';plDraw();if(SV&&!$('mpCont')){const l=document.createElement('label');l.style.cssText='font-size:14px;display:flex;align-items:center;gap:4px;color:#d6f5de';l.innerHTML=`<input type="checkbox" id="mpCont" checked>이어서 시작(확보 ${SV.caps.length}/${PLAN.stages.length})`;$('mpHostRow').prepend(l)}}})}};
+  const go=()=>{if(GAME)return;ctl.autoRotate=false;it.style.opacity=0;it.style.pointerEvents='none';setTimeout(()=>it.remove(),650);document.body.classList.remove('intro');if(AU){AU.setOn(true);AU.unlock()}startGame(!!($('mpCont')&&$('mpCont').checked))};
   $('iHost').onclick=()=>mpOpen(true);$('iJoin').onclick=()=>mpOpen(false);
   $('mpGo').onclick=()=>{const r=($('mpRid').value||'').replace(/\D/g,'');if(r.length!==4){$('mpSt').textContent='방 번호 4자리를 넣어 주세요';return}const n=nm.value.trim()||'대원';localStorage.setItem('pxf_name',n);$('mpGo').disabled=true;NETo.join(r,n).then(ok=>{if(!ok)$('mpGo').disabled=false})};
   $('mpStart').onclick=()=>{NETo.startGame();go()};
