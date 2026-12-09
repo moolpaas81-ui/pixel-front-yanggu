@@ -348,7 +348,7 @@ export function Game(C) {
         zn.addEventListener('pointermove', ev => { if (ev.pointerId === J.id) upd(ev) }); zn.addEventListener('pointerup', end); zn.addEventListener('pointercancel', end) } }
     // 조작 버튼(재장전은 자동이라 제외): 누르면 노랗게 작아짐 + 짧은 진동, 앉기는 켜지면 초록, 대기 중이면 흐림
     const vib = () => { try { navigator.vibrate && navigator.vibrate(12) } catch (_) { } };
-    [['수류탄', 186, 22], ['구르기', 186, 100], ['앉기', 262, 61]].forEach(([t, b, r]) => { const e = mk('button', 'gb' + t, 'gb', t); e.style.bottom = b + 'px'; e.style.right = r + 'px';
+    (innerHeight < 520 && innerWidth > innerHeight ? [['수류탄', 22, 172], ['구르기', 96, 186], ['앉기', 22, 244]] : [['수류탄', 186, 22], ['구르기', 186, 100], ['앉기', 262, 61]]).forEach(([t, b, r]) => { const e = mk('button', 'gb' + t, 'gb', t); e.style.bottom = b + 'px'; e.style.right = r + 'px';
       const up = ev => { e.classList.remove('dn'); e.style.transform = ''; if (t === '수류탄') { const D = G.nDrag, L = D ? Math.hypot(D.x, D.y) : 0, cancel = D && D.max > .3 && L < .15; if (ev.type === 'pointerup' && !cancel) nade(); else nAim(false); G.nDrag = null } };
       if (t === '수류탄') e.addEventListener('pointermove', ev => { const D = G.nDrag; if (!D) return; let x = (ev.clientX - D.x0) / 70, y = (ev.clientY - D.y0) / 70; const L = Math.hypot(x, y); if (L > 1) { x /= L; y /= L } D.x = x; D.y = y; D.max = Math.max(D.max, Math.min(1, L)); e.style.transform = `translate(${x * 30}px,${y * 30}px) scale(.84)` });
       e.addEventListener('pointerdown', ev => { ev.preventDefault(); try { e.setPointerCapture(ev.pointerId) } catch (_) { } e.classList.add('dn'); vib();
