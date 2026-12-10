@@ -168,7 +168,8 @@ export function Vehicles(THREE, scene, hAt, OX, OZ, plan) {
     const hf = (P(tx, fz) + P(-tx, fz)) / 2, hr = (P(tx, rz) + P(-tx, rz)) / 2, hl = (P(tx, fz) + P(tx, rz)) / 2, hR = (P(-tx, fz) + P(-tx, rz)) / 2;
     const y = (hf + hr) / 2;
     v.g.position.set(v.x - OX, y, v.z - OZ); v.g.rotation.set(-Math.atan2(hf - hr, fz - rz), v.yaw, Math.atan2(hl - hR, 2 * tx));
-    const k = v.col; k.cx = v.x; k.cz = v.z; k.y0 = y + .3; k.y1 = y + (v.kind === 'jeep' ? 1.25 : 2.15); k.c = Math.cos(v.yaw); k.s = Math.sin(v.yaw) }
+    // 순찰차 판정 상단 1.25→1.7 m: 근거리에서 총알이 차체 위로 지나가던 문제 보정 (화면 모델은 그대로)
+    const k = v.col; k.cx = v.x; k.cz = v.z; k.y0 = y + .3; k.y1 = y + (v.kind === 'jeep' ? 1.7 : 2.15); k.c = Math.cos(v.yaw); k.s = Math.sin(v.yaw) }
 
   function drive(v, dt) {
     const R = v.R; v.tt -= dt;
@@ -177,10 +178,12 @@ export function Vehicles(THREE, scene, hAt, OX, OZ, plan) {
     // 앞쪽 8 m 사이의 방향 변화로 목표 속도
     const a0 = at(R, v.s), a1 = at(R, v.s + v.dir * 4), a2 = at(R, v.s + v.dir * 10);
     const h1 = Math.atan2(a1[0] - a0[0], a1[1] - a0[1]), h2 = Math.atan2(a2[0] - a1[0], a2[1] - a1[1]); let dh = Math.atan2(Math.sin(h2 - h1), Math.cos(h2 - h1));
-    const tgt = 7 * (1 - Math.min(.7, Math.abs(dh) / 1.2));
+    // 경계 상태: 속도를 약 2.8~7 m/s 사이로 주기적으로 늘였다 줄임(순찰차 기동 변화)
+    const pulse = v.alert ? .4 + .6 * (.5 + .5 * Math.sin(performance.now() / 1400 + (v.ph || 0))) : 1;
+    const tgt = 7 * pulse * (1 - Math.min(.7, Math.abs(dh) / 1.2));
     v.spd += Math.max(-4 * dt, Math.min(2 * dt, tgt - v.spd));
     v.s += v.dir * v.spd * dt;
-    if (!R.closed && (v.s <= 0 || v.s >= R.L)) { v.s = Math.max(0, Math.min(R.L, v.s)); v.st = 'stop'; v.tt = 2.5; return }
+    if (!R.closed && (v.s <= 0 || v.s >= R.L)) { v.s = Math.max(0, Math.min(R.L, v.s)); v.st = 'stop'; v.tt = v.alert ? .6 : 2.5; return }
     const p = at(R, v.s), ah = at(R, v.s + v.dir * 3);
     const want = Math.atan2(ah[0] - p[0], ah[1] - p[1]); let d = Math.atan2(Math.sin(want - v.yaw), Math.cos(want - v.yaw));
     v.yaw += Math.max(-1.4 * dt, Math.min(1.4 * dt, d * Math.min(1, dt * 6))); v.steer = Math.max(-.5, Math.min(.5, d * 2.2));

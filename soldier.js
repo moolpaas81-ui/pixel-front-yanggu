@@ -292,7 +292,7 @@ export function Soldiers(THREE, scene, groundY) {
       s.aimW += ((s.aim && !s.dead && s.reloadT <= 0 && !s.full ? 1 : 0) - s.aimW) * Math.min(1, dt * (s.quick ? 30 : 9));
       // 조준 높이로 총·팔 위아래 기울임(표시용)
       { let pw = 0; if (s.tgt && !s.dead) { const gy = s.root.position.y + 1.4; pw = Math.atan2(s.tgt.y - gy, Math.max(1, Math.hypot(s.tgt.x - s.x, s.tgt.z - s.z))) } s.pit = (s.pit || 0) + (cl(pw, -.6, .6) - (s.pit || 0)) * Math.min(1, dt * 10) }
-      if (s.burst > 0 && (s.quick || s.aimW > .8) && !s.dead) { s.fireT -= dt; if (s.fireT <= 0) { s.fireT = s.rof || (s.kind === 'mg' ? .09 : s.kind === 'sniper' ? 1.6 : .14); s.lastShot = performance.now(); s.burst--; s.recoil = 1; s.flT = .045; s.fl.material.rotation = Math.random() * 6; s.onShot && s.onShot(s) } }
+      if (s.burst > 0 && (s.quick || s.aimW > .8) && !s.dead) { s.fireT -= dt; if (s.fireT <= 0) { s.fireT = s.rof || (s.kind === 'mg' ? .09 : s.kind === 'sniper' ? 1.6 : .1); s.lastShot = performance.now(); s.burst--; s.recoil = 1; s.flT = .045; s.fl.material.rotation = Math.random() * 6; s.onShot && s.onShot(s) } }
       s.recoil = Math.max(0, s.recoil - dt * 9); s.flT -= dt; s.fl.visible = s.flT > 0;
       if (s.reloadT > 0) s.reloadT -= dt;
       if (s.prepT > 0) { s.prepT -= dt; A.throw.time = .35; if (s.prepT <= 0) A.throw.paused = false }   // 투척 준비: 팔을 젖힌 채 멈춤

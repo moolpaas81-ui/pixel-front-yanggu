@@ -1,574 +1,558 @@
 {
-"rifle": [
-{
-"f": "rifle1.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.789
-},
-{
-"f": "rifle2.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.627
-},
-{
-"f": "rifle3.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.789
-},
-{
-"f": "rifle4.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.789
-},
-{
-"f": "rifleB1.mp3",
-"g": 1.0,
-"loop": false,
-"d": 1.5
-}
-],
-"prifle": [
-{
-"f": "prifle1.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.668
-},
-{
-"f": "prifle2.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.662
-},
-{
-"f": "prifleB1.mp3",
-"g": 1.0,
-"loop": false,
-"d": 1.4
-}
-],
-"sniper": [
-{
-"f": "sniper1.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.447
-},
-{
-"f": "sniper2.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.453
-},
-{
-"f": "sniper3.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.459
-}
-],
-"mg": [
-{
-"f": "mg1.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.123
-},
-{
-"f": "mg2.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.112
-},
-{
-"f": "mg3.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.112
-},
-{
-"f": "mg4.mp3",
-"g": 1.0,
-"loop": false,
-"d": 0.113
-}
-],
-"mgtail": [
-{
-"f": "mgtail.mp3",
-"g": 0.9,
-"loop": false,
-"d": 1.939
-}
-],
-"reload": [
-{
-"f": "reload1.mp3",
-"g": 0.6,
-"loop": false,
-"d": 1.5
-},
-{
-"f": "reload2.mp3",
-"g": 0.6,
-"loop": false,
-"d": 1.55
-}
-],
-"bolt": [
-{
-"f": "bolt1.mp3",
-"g": 0.6,
-"loop": false,
-"d": 0.55
-},
-{
-"f": "bolt2.mp3",
-"g": 0.6,
-"loop": false,
-"d": 0.55
-}
-],
-"crack": [
-{
-"f": "crack1.mp3",
-"g": 0.7,
-"loop": false,
-"d": 0.35
-},
-{
-"f": "crack2.mp3",
-"g": 0.7,
-"loop": false,
-"d": 0.35
-},
-{
-"f": "crack3.mp3",
-"g": 0.7,
-"loop": false,
-"d": 0.35
-}
-],
-"imp_concrete": [
-{
-"f": "imp_conc1.mp3",
-"g": 0.55,
-"loop": false,
-"d": 0.35
-},
-{
-"f": "imp_conc2.mp3",
-"g": 0.55,
-"loop": false,
-"d": 0.458
-},
-{
-"f": "imp_conc3.mp3",
-"g": 0.55,
-"loop": false,
-"d": 0.329
-}
-],
-"imp_ground": [
-{
-"f": "imp_dirt1.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.504
-},
-{
-"f": "imp_dirt2.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.392
-},
-{
-"f": "imp_dirt3.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.433
-}
-],
-"imp_metal": [
-{
-"f": "imp_metal1.mp3",
-"g": 0.55,
-"loop": false,
-"d": 0.435
-},
-{
-"f": "imp_metal2.mp3",
-"g": 0.55,
-"loop": false,
-"d": 0.435
-},
-{
-"f": "imp_metal3.mp3",
-"g": 0.55,
-"loop": false,
-"d": 0.435
-}
-],
-"imp_wood": [
-{
-"f": "imp_wood1.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.248
-},
-{
-"f": "imp_wood2.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.281
-},
-{
-"f": "imp_wood3.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.403
-}
-],
-"imp_leaf": [
-{
-"f": "imp_leaf1.mp3",
-"g": 0.4,
-"loop": false,
-"d": 0.3
-},
-{
-"f": "imp_leaf2.mp3",
-"g": 0.4,
-"loop": false,
-"d": 0.3
-}
-],
-"imp_body": [
-{
-"f": "imp_body1.mp3",
-"g": 0.6,
-"loop": false,
-"d": 0.395
-},
-{
-"f": "imp_body2.mp3",
-"g": 0.6,
-"loop": false,
-"d": 0.374
-}
-],
-"casing": [
-{
-"f": "casing1.mp3",
-"g": 0.25,
-"loop": false,
-"d": 0.27
-},
-{
-"f": "casing2.mp3",
-"g": 0.25,
-"loop": false,
-"d": 0.31
-},
-{
-"f": "casing3.mp3",
-"g": 0.25,
-"loop": false,
-"d": 0.35
-}
-],
-"pin": [
-{
-"f": "pin.mp3",
-"g": 0.6,
-"loop": false,
-"d": 0.18
-}
-],
-"throw": [
-{
-"f": "throw.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.45
-}
-],
-"gb_metal": [
-{
-"f": "gb_metal1.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.25
-},
-{
-"f": "gb_metal2.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.25
-}
-],
-"gb_hard": [
-{
-"f": "gb_hard1.mp3",
-"g": 0.45,
-"loop": false,
-"d": 0.108
-},
-{
-"f": "gb_hard2.mp3",
-"g": 0.45,
-"loop": false,
-"d": 0.096
-}
-],
-"gb_soft": [
-{
-"f": "gb_soft1.mp3",
-"g": 0.4,
-"loop": false,
-"d": 0.15
-},
-{
-"f": "gb_soft2.mp3",
-"g": 0.4,
-"loop": false,
-"d": 0.15
-}
-],
-"boom": [
-{
-"f": "boom1.mp3",
-"g": 1.0,
-"loop": false,
-"d": 2.514
-},
-{
-"f": "boom2.mp3",
-"g": 1.0,
-"loop": false,
-"d": 4.0
-},
-{
-"f": "boom3.mp3",
-"g": 1.0,
-"loop": false,
-"d": 3.4
-}
-],
-"boomfar": [
-{
-"f": "boomfar1.mp3",
-"g": 0.9,
-"loop": false,
-"d": 3.8
-},
-{
-"f": "boomfar2.mp3",
-"g": 0.9,
-"loop": false,
-"d": 3.6
-},
-{
-"f": "boomfar3.mp3",
-"g": 0.8,
-"loop": false,
-"d": 2.0
-}
-],
-"debris": [
-{
-"f": "debris1.mp3",
-"g": 0.5,
-"loop": false,
-"d": 2.6
-},
-{
-"f": "debris2.mp3",
-"g": 0.5,
-"loop": false,
-"d": 1.451
-}
-],
-"vehboom": [
-{
-"f": "vehboom.mp3",
-"g": 1.0,
-"loop": false,
-"d": 6.0
-},
-{
-"f": "fuelboom.mp3",
-"g": 1.0,
-"loop": false,
-"d": 2.3
-}
-],
-"jeep": [
-{
-"f": "jeep_loop.mp3",
-"g": 0.8,
-"loop": true,
-"d": 6.0
-}
-],
-"apc": [
-{
-"f": "apc_loop.mp3",
-"g": 0.9,
-"loop": true,
-"d": 6.0
-}
-],
-"fire": [
-{
-"f": "fire_loop.mp3",
-"g": 0.7,
-"loop": true,
-"d": 10.0
-}
-],
-"amb_wind": [
-{
-"f": "amb_wind.mp3",
-"g": 0.5,
-"loop": true,
-"d": 11.332
-}
-],
-"amb_birds": [
-{
-"f": "amb_birds.mp3",
-"g": 0.35,
-"loop": true,
-"d": 20.0
-}
-],
-"amb_city": [
-{
-"f": "amb_city.mp3",
-"g": 0.25,
-"loop": true,
-"d": 20.0
-}
-],
-"servo": [
-{
-"f": "servo_loop.mp3",
-"g": 0.35,
-"loop": true,
-"d": 3.5
-}
-],
-"amb_war": [
-{
-"f": "amb_war.mp3",
-"g": 0.5,
-"loop": true,
-"d": 30.0
-}
-],
-"step_soft": [
-{
-"f": "step_soft1.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.43
-},
-{
-"f": "step_soft2.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.319
-},
-{
-"f": "step_soft3.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.3
-},
-{
-"f": "step_soft4.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.406
-},
-{
-"f": "step_soft5.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.337
-},
-{
-"f": "step_soft6.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.329
-}
-],
-"step_hard": [
-{
-"f": "step_hard1.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.36
-},
-{
-"f": "step_hard2.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.325
-},
-{
-"f": "step_hard3.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.325
-},
-{
-"f": "step_hard4.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.348
-},
-{
-"f": "step_hard5.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.319
-},
-{
-"f": "step_hard6.mp3",
-"g": 0.35,
-"loop": false,
-"d": 0.342
-}
-],
-"radio": [
-{
-"f": "radio_click.mp3",
-"g": 0.5,
-"loop": false,
-"d": 0.5
-}
-],
-"radio_static": [
-{
-"f": "radio_static.mp3",
-"g": 0.35,
-"loop": false,
-"d": 1.6
-}
-],
-"hatch": [
-{
-"f": "hatch.mp3",
-"g": 0.5,
-"loop": false,
-"d": 1.3
-}
-]
+  "rifle": [
+    {
+      "f": "rifle1.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.789
+    },
+    {
+      "f": "rifle2.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.627
+    },
+    {
+      "f": "rifle3.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.789
+    },
+    {
+      "f": "rifle4.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.789
+    },
+    {
+      "f": "rifleB1.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 1.5
+    }
+  ],
+  "prifle": [
+    {
+      "f": "prifle1.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.668
+    },
+    {
+      "f": "prifle2.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.662
+    },
+    {
+      "f": "prifleB1.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 1.4
+    }
+  ],
+  "sniper": [
+    {
+      "f": "sniper1.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.447
+    },
+    {
+      "f": "sniper2.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.453
+    },
+    {
+      "f": "sniper3.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.459
+    }
+  ],
+  "mg": [
+    {
+      "f": "mg1.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.123
+    },
+    {
+      "f": "mg2.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.112
+    },
+    {
+      "f": "mg3.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.112
+    },
+    {
+      "f": "mg4.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 0.113
+    }
+  ],
+  "mgtail": [
+    {
+      "f": "mgtail.mp3",
+      "g": 0.9,
+      "loop": false,
+      "d": 1.939
+    }
+  ],
+  "reload": [
+    {
+      "f": "reload1.mp3",
+      "g": 0.6,
+      "loop": false,
+      "d": 1.5
+    },
+    {
+      "f": "reload2.mp3",
+      "g": 0.6,
+      "loop": false,
+      "d": 1.55
+    }
+  ],
+  "bolt": [
+    {
+      "f": "bolt1.mp3",
+      "g": 0.6,
+      "loop": false,
+      "d": 0.55
+    },
+    {
+      "f": "bolt2.mp3",
+      "g": 0.6,
+      "loop": false,
+      "d": 0.55
+    }
+  ],
+  "crack": [
+    {
+      "f": "crack1.mp3",
+      "g": 0.7,
+      "loop": false,
+      "d": 0.35
+    },
+    {
+      "f": "crack2.mp3",
+      "g": 0.7,
+      "loop": false,
+      "d": 0.35
+    },
+    {
+      "f": "crack3.mp3",
+      "g": 0.7,
+      "loop": false,
+      "d": 0.35
+    }
+  ],
+  "imp_concrete": [
+    {
+      "f": "imp_conc1.mp3",
+      "g": 0.55,
+      "loop": false,
+      "d": 0.35
+    },
+    {
+      "f": "imp_conc2.mp3",
+      "g": 0.55,
+      "loop": false,
+      "d": 0.458
+    },
+    {
+      "f": "imp_conc3.mp3",
+      "g": 0.55,
+      "loop": false,
+      "d": 0.329
+    }
+  ],
+  "imp_ground": [
+    {
+      "f": "imp_dirt1.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.504
+    },
+    {
+      "f": "imp_dirt2.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.392
+    },
+    {
+      "f": "imp_dirt3.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.433
+    }
+  ],
+  "imp_metal": [
+    {
+      "f": "imp_metal1.mp3",
+      "g": 0.55,
+      "loop": false,
+      "d": 0.435
+    },
+    {
+      "f": "imp_metal2.mp3",
+      "g": 0.55,
+      "loop": false,
+      "d": 0.435
+    },
+    {
+      "f": "imp_metal3.mp3",
+      "g": 0.55,
+      "loop": false,
+      "d": 0.435
+    }
+  ],
+  "imp_wood": [
+    {
+      "f": "imp_wood1.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.248
+    },
+    {
+      "f": "imp_wood2.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.281
+    },
+    {
+      "f": "imp_wood3.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.403
+    }
+  ],
+  "imp_leaf": [
+    {
+      "f": "imp_leaf1.mp3",
+      "g": 0.4,
+      "loop": false,
+      "d": 0.3
+    },
+    {
+      "f": "imp_leaf2.mp3",
+      "g": 0.4,
+      "loop": false,
+      "d": 0.3
+    }
+  ],
+  "imp_body": [
+    {
+      "f": "imp_body1.mp3",
+      "g": 0.6,
+      "loop": false,
+      "d": 0.395
+    },
+    {
+      "f": "imp_body2.mp3",
+      "g": 0.6,
+      "loop": false,
+      "d": 0.374
+    }
+  ],
+  "casing": [
+    {
+      "f": "casing1.mp3",
+      "g": 0.25,
+      "loop": false,
+      "d": 0.27
+    },
+    {
+      "f": "casing2.mp3",
+      "g": 0.25,
+      "loop": false,
+      "d": 0.31
+    },
+    {
+      "f": "casing3.mp3",
+      "g": 0.25,
+      "loop": false,
+      "d": 0.35
+    }
+  ],
+  "pin": [
+    {
+      "f": "pin.mp3",
+      "g": 0.6,
+      "loop": false,
+      "d": 0.18
+    }
+  ],
+  "throw": [
+    {
+      "f": "throw.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.45
+    }
+  ],
+  "gb_metal": [
+    {
+      "f": "gb_metal1.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.25
+    },
+    {
+      "f": "gb_metal2.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.25
+    }
+  ],
+  "gb_hard": [
+    {
+      "f": "gb_hard1.mp3",
+      "g": 0.45,
+      "loop": false,
+      "d": 0.108
+    },
+    {
+      "f": "gb_hard2.mp3",
+      "g": 0.45,
+      "loop": false,
+      "d": 0.096
+    }
+  ],
+  "gb_soft": [
+    {
+      "f": "gb_soft1.mp3",
+      "g": 0.4,
+      "loop": false,
+      "d": 0.15
+    },
+    {
+      "f": "gb_soft2.mp3",
+      "g": 0.4,
+      "loop": false,
+      "d": 0.15
+    }
+  ],
+  "boom": [
+    {
+      "f": "boom1.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 2.514
+    },
+    {
+      "f": "boom2.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 4
+    },
+    {
+      "f": "boom3.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 3.4
+    }
+  ],
+  "boomfar": [
+    {
+      "f": "boomfar1.mp3",
+      "g": 0.9,
+      "loop": false,
+      "d": 3.8
+    },
+    {
+      "f": "boomfar2.mp3",
+      "g": 0.9,
+      "loop": false,
+      "d": 3.6
+    },
+    {
+      "f": "boomfar3.mp3",
+      "g": 0.8,
+      "loop": false,
+      "d": 2
+    }
+  ],
+  "debris": [
+    {
+      "f": "debris1.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 2.6
+    },
+    {
+      "f": "debris2.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 1.451
+    }
+  ],
+  "vehboom": [
+    {
+      "f": "vehboom.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 6
+    },
+    {
+      "f": "fuelboom.mp3",
+      "g": 1,
+      "loop": false,
+      "d": 2.3
+    }
+  ],
+  "jeep": [
+    {
+      "f": "jeep_loop.mp3",
+      "g": 0.8,
+      "loop": true,
+      "d": 6
+    }
+  ],
+  "apc": [
+    {
+      "f": "apc_loop.mp3",
+      "g": 0.9,
+      "loop": true,
+      "d": 6
+    }
+  ],
+  "fire": [
+    {
+      "f": "fire_loop.mp3",
+      "g": 0.7,
+      "loop": true,
+      "d": 10
+    }
+  ],
+  "amb_city": [
+    {
+      "f": "amb_city.mp3",
+      "g": 0.25,
+      "loop": true,
+      "d": 20
+    }
+  ],
+  "servo": [
+    {
+      "f": "servo_loop.mp3",
+      "g": 0.35,
+      "loop": true,
+      "d": 3.5
+    }
+  ],
+  "amb_war": [
+    {
+      "f": "amb_war.mp3",
+      "g": 0.5,
+      "loop": true,
+      "d": 30
+    }
+  ],
+  "step_soft": [
+    {
+      "f": "step_soft1.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.43
+    },
+    {
+      "f": "step_soft2.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.319
+    },
+    {
+      "f": "step_soft3.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.3
+    },
+    {
+      "f": "step_soft4.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.406
+    },
+    {
+      "f": "step_soft5.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.337
+    },
+    {
+      "f": "step_soft6.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.329
+    }
+  ],
+  "step_hard": [
+    {
+      "f": "step_hard1.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.36
+    },
+    {
+      "f": "step_hard2.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.325
+    },
+    {
+      "f": "step_hard3.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.325
+    },
+    {
+      "f": "step_hard4.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.348
+    },
+    {
+      "f": "step_hard5.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.319
+    },
+    {
+      "f": "step_hard6.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 0.342
+    }
+  ],
+  "radio": [
+    {
+      "f": "radio_click.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 0.5
+    }
+  ],
+  "radio_static": [
+    {
+      "f": "radio_static.mp3",
+      "g": 0.35,
+      "loop": false,
+      "d": 1.6
+    }
+  ],
+  "hatch": [
+    {
+      "f": "hatch.mp3",
+      "g": 0.5,
+      "loop": false,
+      "d": 1.3
+    }
+  ]
 }
